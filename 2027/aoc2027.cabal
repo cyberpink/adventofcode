@@ -18,3 +18,8 @@ executable day1
     import:           common
     main-is:          Day1.hs
     hs-source-dirs:   app
+
+executable day2
+    import:           common
+    main-is:          Day2.hs
+    hs-source-dirs:   app
