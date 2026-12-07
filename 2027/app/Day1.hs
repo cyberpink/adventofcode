@@ -7,10 +7,15 @@ import Data.Ord (Down(..), comparing)
 main :: IO ()
 main = do
   contents <- fmap read <$> lines <$> readFile "res/day1"
-  print (p1 contents)
+  let f = frequencies contents
+  print (p1 f)
+  print (p2 f)
 
-p1 :: [Int] -> Int
-p1 =
-  product . 
-  map fst . take 3 . sortBy (comparing (Down . snd)) .
-  M.toList . M.fromListWith (+) . map (,1 :: Int)
+frequencies :: [Int] -> [(Int, Int)]
+frequencies =  M.toList . M.fromListWith (+) . map (,1 :: Int)
+
+p1 :: [(Int, Int)] -> Int
+p1 = product . map fst . take 3 . sortBy (comparing (Down . snd))
+
+p2 :: [(Int, Int)] -> Int
+p2 = product .  map fst . take 3 . sortBy (comparing snd)
