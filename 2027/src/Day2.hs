@@ -1,21 +1,22 @@
-module Main where
+module Day2 where
 
 import qualified Data.Map as M
 
-parse :: Char -> Int
-parse 'r' = 0
-parse 'o' = 1
-parse 'y' = 2
-parse 'g' = 3
-parse 'b' = 4
-parse 'v' = 5
-parse c = error $ "bad input: " ++ [c]
+parseC :: Char -> Int
+parseC = \case
+  'r' -> 0
+  'o' -> 1
+  'y' -> 2
+  'g' -> 3
+  'b' -> 4
+  'v' -> 5
+  char -> error $ "bad input: " ++ [char]
 
-main :: IO ()
-main = do
-  contents <- fmap parse <$> readFile "res/day2"
-  print (p1 contents)
-  print (p2 contents)
+main :: String -> IO ()
+main input = do
+  let parsed = map parseC input
+  print (p1 parsed)
+  print (p2 parsed)
 
 dist :: Int -> Int -> Int
 dist from to = ((to - from - 1) `mod` 6) + 1
