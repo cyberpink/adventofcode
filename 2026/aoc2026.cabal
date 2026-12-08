@@ -1,5 +1,5 @@
 cabal-version:      3.4
-name:               aoc2027
+name:               aoc2026
 version:            0.1.0.0
 license:            AGPL-3.0-or-later
 license-file:       LICENSE
@@ -25,4 +25,4 @@ executable aoc
     import:           common
     hs-source-dirs:   app
     main-is:          Main.hs
-    build-depends:    aoc2027
+    build-depends:    aoc2026
