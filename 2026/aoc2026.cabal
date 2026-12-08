@@ -12,17 +12,14 @@ common common
     default-language: GHC2024
     ghc-options:      -Wall -Wno-name-shadowing
     build-depends:    base ^>=4.22.0.0,
-                      containers >= 0.8
-
-library
-    import:           common
-    hs-source-dirs:   src
-    exposed-modules:  Day1
-                      Day2
-                      Day3
+                      containers >= 0.8,
+                      array >= 0.5.8
 
 executable aoc
     import:           common
-    hs-source-dirs:   app
+    hs-source-dirs:   app,
+                      src
     main-is:          Main.hs
-    build-depends:    aoc2026
+    other-modules:    Day1
+                      Day2
+                      Day3
