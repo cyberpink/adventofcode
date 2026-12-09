@@ -5,6 +5,7 @@ import qualified Day2
 import qualified Day3
 import qualified Day4
 import qualified Day5
+import qualified Day6
 
 import System.Environment (getArgs)
 import Text.Read (readMaybe)
@@ -31,4 +32,5 @@ main = do
         3 -> Day3.main =<< readInput 3
         4 -> Day4.main =<< readInput 4
         5 -> Day5.main =<< readInput 5
+        6 -> Day6.main =<< readInput 6
         day -> putStrLn $ "no solver for day " ++ show day

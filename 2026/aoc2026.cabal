@@ -13,7 +13,8 @@ common common
     ghc-options:      -Wall -Wno-name-shadowing
     build-depends:    base ^>=4.22.0.0,
                       containers >= 0.8,
-                      array >= 0.5.8
+                      array >= 0.5.8,
+                      parsec >= 3.1
 
 executable aoc
     import:           common
@@ -25,3 +26,4 @@ executable aoc
                       Day3
                       Day4
                       Day5
+                      Day6
