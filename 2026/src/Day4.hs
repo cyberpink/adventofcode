@@ -25,10 +25,7 @@ matches str prog = go str prog M.empty
     go [] _ ctx = Just ctx
     go s [] ctx = go s prog ctx
     go ('?' : sr) (_ : pr) ctx = go sr pr ctx
-    go (sf : sr) (pf : pr) ctx =
-      case write pf sf ctx of
-        Nothing -> Nothing
-        Just ctx -> go sr pr ctx
+    go (sf : sr) (pf : pr) ctx = go sr pr =<< write pf sf ctx
 
 findProg :: String -> String
 findProg str = go 1
@@ -39,5 +36,3 @@ findProg str = go 1
         Just ctx -> map (ctx M.!) prog
       where
         prog = [0 .. len - 1]
-
-
