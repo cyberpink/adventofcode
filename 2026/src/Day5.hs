@@ -45,7 +45,7 @@ p1'  n l = do
   let n' = step b n
   n' : p1' n' (pred l)
 
-stepSafe ::  Integer -> Button ->Integer
+stepSafe ::  Integer -> Button -> Integer
 stepSafe n b =
   case step b n of
     n' | n' > 9999 -> n
@@ -54,15 +54,11 @@ stepSafe n b =
 p2 :: Integer
 p2 = S.foldr (+) 0 $ p2' S.empty (S.singleton 0)
 
--- numbers from last step * instructions, until no change
+-- run frontier of new numbers against all instructions until fixpoint
 p2' :: S.Set Integer -> S.Set Integer -> S.Set Integer
 p2' memo ns =
-  let
-    newNs = S.fromList $
-      [ n'
-      | n <- S.toList ns
-      , n' <- map (stepSafe n) buttons ]
-  in
-    if ns == newNs
-    then memo
-    else p2' (S.union memo newNs) newNs
+  case go ns `S.difference` memo of
+    ns' | null ns' -> memo
+    ns' -> p2' (S.union memo ns') ns'
+  where
+    go = S.fromList . concatMap (\n -> map (stepSafe n) buttons)
